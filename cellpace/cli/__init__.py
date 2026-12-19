@@ -1,0 +1,1 @@
+"""CellPace command-line interface."""

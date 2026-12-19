@@ -1,0 +1,100 @@
+experiment:
+  seed: 42
+  output_root: ../output/retinal
+  vae_to_use: scvi
+  vae_dir: ${experiment.output_root}/scvi
+  dif_dir: ${experiment.output_root}/dif-${dif.diffusion.objective}
+  num_workers: 4
+  pin_memory: true
+  num_gpus: 1
+  strategy: auto
+
+data:
+  paths:
+    input: ../data/demo_retinal_progenitor.h5ad
+    preprocess_cache: ${experiment.output_root}/data_cache
+    dif_seq_cache: ${experiment.dif_dir}/input_seq
+  split:
+    stage_holdout:
+      train: [somite_00, somite_02, somite_03, somite_04, somite_05, somite_07, somite_08, somite_09,
+        somite_14, somite_16, somite_17, somite_20, somite_21, somite_23, somite_24, somite_25, somite_26,
+        somite_27, somite_28, somite_29, somite_30]
+      val_interp: [somite_10, somite_11, somite_22]
+      val_extrap: [somite_31, somite_32]
+      test_interp: [somite_12, somite_15, somite_18]
+      test_extrap: [somite_33, somite_34]
+  columns:
+    stage_real: author_somite_count
+  sequences:
+    length: 9
+    chunk_size: 1
+    min_cells_per_stage: 50
+    n_sequences: 1000000
+    force_regenerate: false
+  special_genes_to_include: []
+  n_genes: 100
+  vae_use_layer: raw_counts
+
+scvi:
+  architecture:
+    n_hidden: 512
+    n_latent: 256
+    n_layers: 4
+    dropout_rate: 0.1
+    gene_likelihood: zinb
+  training:
+    max_epochs: 400
+    batch_size: 256
+    learning_rate: 0.001
+    weight_decay: 1.0e-05
+    retrain: false
+    early_stopping:
+      enabled: true
+      patience: 50
+
+dif:
+  architecture:
+    input_dim: ${scvi.architecture.n_latent}
+    sequence_length: ${data.sequences.length}
+    causal: true
+    gap_modeling:
+      gap_scale: 1.0
+    transformer:
+      n_layers: 2
+      n_heads: 4
+      hidden_dim: 256
+      feedforward_dim: 1024
+      dropout: 0.05
+  training:
+    max_steps: 10000
+    batch_size: 512
+    checkpoint_every: 10000
+    loss:
+      snr_clip: 20.0
+    optimizer:
+      lr: 0.002129
+      lr_min: 1.0e-06
+      weight_decay: 7.618e-05
+      betas: [0.8921, 0.9646]
+      warmup_steps: 200
+      gradient_clip_val: 2.0
+  diffusion:
+    objective: pred_x0
+    timesteps: 1000
+    sampling_timesteps: 200
+    noise_clip: 20.0
+    schedule:
+      type: cosine
+      cosine:
+        offset: 0.01
+    sampling:
+      eta: 0.0
+    stabilization_level: 10
+  generation:
+    mode: noise_start
+    n_samples: 1000
+    batch_size: 200
+    decode_batch_size: 512
+    verbose: true
+    scheduling_matrix: pyramid
+    uncertainty_scale: 1.0

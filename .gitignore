@@ -1,0 +1,33 @@
+# Python and build products
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+*.egg
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Only ship the retinal demo and the script for preparing it.
+demo/data/*
+!demo/data/demo_retinal_progenitor.h5ad
+!demo/data/subsample_data.py
+
+# Training and generation outputs
+output/
+expected_output/
+*.ckpt
+*.pt
+*.pth
+*.log
+logs/
+
+# Editors
+*.swp
+*.swo
+*~

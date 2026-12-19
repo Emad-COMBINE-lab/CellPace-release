@@ -1,0 +1,25 @@
+{
+  "title": "CellPace: A temporal diffusion-forcing framework for simulation, interpolation and forecasting of single-cell dynamics",
+  "upload_type": "software",
+  "version": "v1",
+  "description": "CellPace is a temporal diffusion-forcing framework for simulating, interpolating, and forecasting single-cell transcriptomic and paired multiomic (RNA + ATAC) developmental dynamics across observed and held-out time points.",
+  "license": "AGPL-3.0",
+  "creators": [
+    {
+      "name": "Su, Chen",
+      "affiliation": "Department of Electrical and Computer Engineering, McGill University; Mila - Quebec AI Institute"
+    },
+    {
+      "name": "Emad, Amin",
+      "affiliation": "Department of Electrical and Computer Engineering, McGill University; Mila - Quebec AI Institute"
+    }
+  ],
+  "keywords": [
+    "single-cell genomics",
+    "scRNA-seq",
+    "multiomics",
+    "diffusion models",
+    "diffusion forcing",
+    "developmental dynamics"
+  ]
+}
